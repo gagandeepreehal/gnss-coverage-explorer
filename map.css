@@ -1,0 +1,92 @@
+.coverage-section {
+  margin-top: 60px;
+}
+
+.coverage-intro {
+  margin-bottom: 20px;
+}
+
+.coverage-intro h3 {
+  margin-bottom: 0;
+}
+
+.coverage-map-frame {
+  position: relative;
+  height: clamp(360px, 48vw, 620px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e6e9e5;
+}
+
+.coverage-map-fallback,
+#route-map {
+  position: absolute;
+  inset: 0;
+}
+
+.coverage-figure .coverage-map-fallback img {
+  height: 100%;
+  object-fit: contain;
+  background: #091a28;
+}
+
+.coverage-map-fallback:focus-visible,
+#route-map:focus-visible {
+  outline-offset: -4px;
+}
+
+#route-map {
+  z-index: 0;
+  visibility: hidden;
+}
+
+#route-map.is-ready {
+  visibility: visible;
+}
+
+.coverage-map-error:empty,
+.coverage-map-tools[hidden] {
+  display: none;
+}
+
+.coverage-map-error {
+  display: block;
+  margin-top: 4px;
+}
+
+.coverage-map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-top: 6px;
+}
+
+.coverage-map-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+}
+
+.coverage-map-legend > span {
+  width: clamp(42px, 12vw, 96px);
+  height: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #6a00a8 0%, #254bff 20%, #00cfff 40%, #00c853 60%, #ffeb00 80%, #ff8c00 90%, #e60026 100%);
+}
+
+.coverage-map-reset {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+  color: var(--blue);
+  cursor: pointer;
+  font: inherit;
+}
+
+.coverage-map-reset:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GNSS Coverage Explorer</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="map.css">
+  <style>
+    body { --line: #c6d1d9; --blue: #235acf; margin: 0; color: #14263d; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 70rem; margin: auto; padding: 1.25rem; }
+    figure { margin: 0; }
+    .coverage-map-fallback { display: grid; align-content: center; justify-items: center; padding: 1rem; text-align: center; }
+    .coverage-map-fallback[hidden] { display: none; }
+  </style>
+  <script src="vendor/leaflet.js" defer></script>
+  <script src="vendor/leaflet-heat.js" defer></script>
+  <script src="map.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>GNSS Coverage Explorer</h1>
+    <p id="route-map-caption">GNSS message density in 0.001° cells across the selected datasets. The map includes invalid-flagged positions when coordinates are usable.</p>
+    <figure class="coverage-figure">
+      <div class="coverage-map-frame">
+        <p class="coverage-map-fallback">Build the density file and serve this folder over HTTP to view the map.</p>
+        <div id="route-map" role="region" aria-label="Interactive GNSS coverage map" aria-describedby="route-map-caption" inert></div>
+      </div>
+      <figcaption>
+        <span class="coverage-map-error" role="status"></span>
+        <div class="coverage-map-tools" hidden>
+          <span class="coverage-map-legend">Lower density <span aria-hidden="true"></span> Higher density</span>
+          <button type="button" class="coverage-map-reset">Reset map view</button>
+        </div>
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>
